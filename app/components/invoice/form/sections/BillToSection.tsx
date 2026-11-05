@@ -59,14 +59,19 @@ const BillToSection = () => {
                 placeholder="Receiver address"
             />
             <FormInput
-                name="receiver.zipCode"
-                label={_t("form.steps.fromAndTo.zipCode")}
-                placeholder="Receiver zip code"
-            />
-            <FormInput
                 name="receiver.city"
                 label={_t("form.steps.fromAndTo.city")}
                 placeholder="Receiver city"
+            />
+            <FormInput
+                name="receiver.state"
+                label={_t("form.steps.fromAndTo.state")}
+                placeholder="Receiver state"
+            />
+            <FormInput
+                name="receiver.zipCode"
+                label={_t("form.steps.fromAndTo.zipCode")}
+                placeholder="Receiver zip code"
             />
             <FormInput
                 name="receiver.country"

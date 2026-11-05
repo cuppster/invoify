@@ -137,6 +137,36 @@ export function Logo({ data, labels, plate = false }: PartCtx & { plate?: boolea
     );
 }
 
+/**
+ * A party's postal address as display lines: street, "City, State", zip,
+ * country. Empty parts are dropped so a missing state or street does not leave
+ * a blank line or a dangling comma.
+ */
+export function addressLines(
+    party: InvoiceType["sender"] | InvoiceType["receiver"]
+): string[] {
+    return [
+        party.address,
+        [party.city, party.state].filter(Boolean).join(", "),
+        party.zipCode,
+        party.country,
+    ].filter((line): line is string => Boolean(line));
+}
+
+/** Renders lines separated by <br />, with no leading or trailing break. */
+export function LineBreaks({ lines }: { lines: string[] }) {
+    return (
+        <>
+            {lines.map((line, i) => (
+                <React.Fragment key={i}>
+                    {i > 0 && <br />}
+                    {line}
+                </React.Fragment>
+            ))}
+        </>
+    );
+}
+
 /** Sender or receiver address block. */
 export function PartyBlock({
     ctx,
@@ -171,23 +201,11 @@ export function PartyBlock({
             <address
                 className={`${scale.body} mt-1 not-italic leading-relaxed text-gray-600`}
             >
-                {party.address}
-                {party.address && <br />}
-                {[party.zipCode, party.city].filter(Boolean).join(", ")}
-                <br />
-                {party.country}
-                {party.email && (
-                    <>
-                        <br />
-                        {party.email}
-                    </>
-                )}
-                {party.phone && (
-                    <>
-                        <br />
-                        {party.phone}
-                    </>
-                )}
+                <LineBreaks
+                    lines={[...addressLines(party), party.email, party.phone].filter(
+                        Boolean
+                    )}
+                />
             </address>
 
             {party.customInputs?.map((input, i) => (

@@ -3,9 +3,11 @@ import TemplateFrame, {
     type TemplateProps,
 } from "../TemplateFrame";
 import {
+    addressLines,
     ContactFooter,
     DocumentMeta,
     ItemsTable,
+    LineBreaks,
     Logo,
     NotesBlock,
     PartyBlock,
@@ -34,15 +36,12 @@ export default function Letterhead(props: TemplateProps) {
                 >
                     {data.sender.name}
                 </p>
-                <p data-edit-field="sender.address" className={`${scale.body} text-gray-500`}>
-                    {[
-                        data.sender.address,
-                        data.sender.city,
-                        data.sender.country,
-                    ]
-                        .filter(Boolean)
-                        .join(" · ")}
-                </p>
+                <address
+                    data-edit-field="sender.address"
+                    className={`${scale.body} not-italic text-gray-500`}
+                >
+                    <LineBreaks lines={addressLines(data.sender)} />
+                </address>
 
                 <div
                     className="mx-auto mt-4 border-t-2 border-b"

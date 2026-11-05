@@ -64,6 +64,7 @@ function normalise(entry: unknown): SavedParty | null {
         address: str("address"),
         zipCode: str("zipCode"),
         city: str("city"),
+        state: str("state"),
         country: str("country"),
         email: str("email"),
         phone: str("phone"),

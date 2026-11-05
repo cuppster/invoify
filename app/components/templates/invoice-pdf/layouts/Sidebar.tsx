@@ -3,7 +3,9 @@ import TemplateFrame, {
     type TemplateProps,
 } from "../TemplateFrame";
 import {
+    addressLines,
     ItemsTable,
+    LineBreaks,
     Logo,
     NotesBlock,
     PartyBlock,
@@ -58,17 +60,13 @@ export default function Sidebar(props: TemplateProps) {
                         className={`${scale.body} mt-1 not-italic leading-relaxed`}
                         style={{ color: onAccent, opacity: 0.85 }}
                     >
-                        {data.sender.address}
-                        <br />
-                        {[data.sender.zipCode, data.sender.city]
-                            .filter(Boolean)
-                            .join(", ")}
-                        <br />
-                        {data.sender.country}
-                        <br />
-                        {data.sender.email}
-                        <br />
-                        {data.sender.phone}
+                        <LineBreaks
+                            lines={[
+                                ...addressLines(data.sender),
+                                data.sender.email,
+                                data.sender.phone,
+                            ].filter(Boolean)}
+                        />
                     </address>
 
                     {railRow(labels.invoiceNumber, data.details.invoiceNumber)}

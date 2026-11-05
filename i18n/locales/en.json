@@ -29,6 +29,7 @@
         "address": "Address",
         "zipCode": "Zip",
         "city": "City",
+        "state": "State",
         "country": "Country",
         "email": "Email",
         "phone": "Phone",

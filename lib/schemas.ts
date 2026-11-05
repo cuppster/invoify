@@ -40,6 +40,12 @@ const fieldValidators = {
         .string()
         .min(1, { message: "Must be between 1 and 50 characters" })
         .max(50, { message: "Must be between 1 and 50 characters" }),
+    // Optional: plenty of countries have no state or province. Optional rather
+    // than required-but-empty also keeps invoices saved before it existed valid.
+    state: z
+        .string()
+        .max(50, { message: "Must be at most 50 characters" })
+        .optional(),
     country: z
         .string()
         .min(1, { message: "Must be between 1 and 70 characters" })
@@ -105,6 +111,7 @@ const InvoiceSenderSchema = z.object({
     address: fieldValidators.address,
     zipCode: fieldValidators.zipCode,
     city: fieldValidators.city,
+    state: fieldValidators.state,
     country: fieldValidators.country,
     email: fieldValidators.email,
     phone: fieldValidators.phone,
@@ -116,6 +123,7 @@ const InvoiceReceiverSchema = z.object({
     address: fieldValidators.address,
     zipCode: fieldValidators.zipCode,
     city: fieldValidators.city,
+    state: fieldValidators.state,
     country: fieldValidators.country,
     email: fieldValidators.email,
     phone: fieldValidators.phone,
