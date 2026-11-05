@@ -45,8 +45,22 @@ async function launchBrowser(): Promise<Browser> {
         });
     }
 
-    // Everywhere else — local dev, `next start`, a self-hosted server, CI —
-    // use the full `puppeteer` package, which ships its own Chromium.
+    // A system Chromium, as installed by the Docker image. The full `puppeteer`
+    // package is a devDependency and is pruned from that image, so this path
+    // must stay on puppeteer-core.
+    const executablePath = process.env.PUPPETEER_EXECUTABLE_PATH;
+    if (executablePath) {
+        const puppeteer = (await import("puppeteer-core")).default;
+
+        return puppeteer.launch({
+            args: ["--no-sandbox", "--disable-setuid-sandbox"],
+            executablePath,
+            headless: true,
+        });
+    }
+
+    // Everywhere else — local dev, `next start`, CI — use the full `puppeteer`
+    // package, which ships its own Chromium.
     const puppeteer = (await import("puppeteer")).default;
     return puppeteer.launch({
         args: ["--no-sandbox", "--disable-setuid-sandbox"],

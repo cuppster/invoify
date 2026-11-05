@@ -12,8 +12,8 @@ RUN npm run build
 
 # Drop dev-only packages before they are copied into the runtime image. The
 # `puppeteer` devDependency bundles its own Chromium (hundreds of MB) that
-# production never uses — production runs puppeteer-core with
-# @sparticuz/chromium.
+# this image never uses — it runs puppeteer-core with the system Chromium
+# installed below.
 RUN npm prune --omit=dev
 
 
@@ -22,6 +22,7 @@ FROM node:22-alpine AS production
 WORKDIR /app
 
 ENV NODE_ENV=production
+ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
 
 # Chromium needs these at runtime; the Alpine base does not ship them.
 RUN apk add --no-cache \
