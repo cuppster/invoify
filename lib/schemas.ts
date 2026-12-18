@@ -46,10 +46,8 @@ const fieldValidators = {
         .string()
         .max(50, { message: "Must be at most 50 characters" })
         .optional(),
-    country: z
-        .string()
-        .min(1, { message: "Must be between 1 and 70 characters" })
-        .max(70, { message: "Must be between 1 and 70 characters" }),
+    // Optional for both parties: a domestic invoice can go without it.
+    country: z.string().optional(),
     email: z
         .string()
         .email({ message: "Email must be a valid email" })

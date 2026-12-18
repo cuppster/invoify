@@ -37,7 +37,7 @@ const partyFields = (party: "sender" | "receiver") => [
     `${party}.address`,
     `${party}.zipCode`,
     `${party}.city`,
-    `${party}.country`,
+    // Country is deliberately absent: it is optional (see schemas.ts).
     `${party}.email`,
     `${party}.phone`,
 ];

@@ -31,7 +31,10 @@ export default function Modern(props: TemplateProps) {
                     <div
                         className={`${scale.heading} font-semibold uppercase tracking-tight text-gray-900`}
                     >
-                        {labels.invoiceNumber}
+                        {labels.invoiceNumber}{" "}
+                        <span className="tabular-nums">
+                            {data.details.invoiceNumber}
+                        </span>
                     </div>
                 </div>
                 <div
